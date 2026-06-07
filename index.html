@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>До свадьбы осталось</title>
+
+<style>
+body{
+    margin:0;
+    background:transparent;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    font-family:Georgia, serif;
+}
+
+#timer{
+    text-align:center;
+    color:#6b5b57;
+}
+
+.number{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.label{
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<div id="timer">
+    Загрузка...
+</div>
+
+<script>
+const weddingDate =
+new Date("2026-08-08T13:45:00+09:00");
+
+function updateTimer(){
+
+const now = new Date();
+
+const diff = weddingDate - now;
+
+if(diff <= 0){
+document.getElementById("timer").innerHTML =
+"Сегодня наш день ❤️";
+return;
+}
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+const seconds = Math.floor((diff/1000)%60);
+
+document.getElementById("timer").innerHTML =
+`
+<div class="number">${days}</div>
+<div class="label">дней</div>
+<br>
+<div>${hours} ч ${minutes} мин ${seconds} сек</div>
+`;
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>
